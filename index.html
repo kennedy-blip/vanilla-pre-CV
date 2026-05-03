@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Forge AI</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent 28%),
+        #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      box-shadow: 0 24px 80px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(16px);
+    }
+
+    .soft-scroll {
+      scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+      scrollbar-width: thin;
+    }
+
+    .soft-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .soft-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    .resume-document {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .resume-page {
+      padding: 20mm 18mm 18mm;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .resume-name {
+      font-size: 24pt;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .resume-headline {
+      margin-top: 6px;
+      font-size: 11.5pt;
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .resume-contact {
+      margin-top: 12px;
+      color: #334155;
+      font-size: 9.5pt;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+
+    .resume-contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .resume-section {
+      margin-top: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .resume-section-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0f766e;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .resume-entry {
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .resume-entry-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .resume-entry-subtitle {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .resume-bullets {
+      margin: 6px 0 0 17px;
+      padding: 0;
+      color: #1e293b;
+    }
+
+    .resume-bullets li {
+      margin: 0 0 4px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22d3ee;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.55; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .fade-flash {
+      animation: flash 700ms ease-out;
+    }
+
+    @keyframes flash {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.0); }
+      30% { box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.0); }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        overflow: visible;
+      }
+
+      .no-print,
+      header,
+      #assistantPanel,
+      #editorPanel,
+      .hide-on-print {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 !important;
+      }
+
+      #previewPanel {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+
+      #previewRoot {
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .resume-document {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: none !important;
+        min-height: auto !important;
+      }
+
+      .resume-page {
+        padding: 12mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="h-full flex flex-col">
+    <header class="no-print shrink-0 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
+      <div class="mx-auto flex w-full max-w-[1800px] flex-col items-start justify-between gap-4 px-4 py-3 lg:flex-row lg:items-center lg:px-5">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.36em] text-cyan-300">CV Forge AI</div>
+          <h1 class="truncate text-lg font-semibold text-slate-50 lg:text-xl">Build a polished CV with guided AI help</h1>
+          <p class="truncate text-sm text-slate-400">Free Gemini integration, guided interview questions, live CV preview, print, and download.</p>
+        </div>
+        <div class="flex w-full flex-wrap items-center gap-2 text-sm lg:w-auto lg:justify-end">
+          <span id="aiBadge" class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">Local mode</span>
+          <button id="saveButton" class="w-full rounded-full border border-slate-700 bg-slate-800 px-3 py-2 font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200 sm:w-auto">Save Draft</button>
+          <button id="loadSampleButton" class="w-full rounded-full border border-slate-700 bg-slate-800 px-3 py-2 font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200 sm:w-auto">Load Sample</button>
+          <button id="downloadHtmlButton" class="w-full rounded-full border border-slate-700 bg-slate-800 px-3 py-2 font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200 sm:w-auto">Download HTML</button>
+          <button id="downloadJsonButton" class="w-full rounded-full border border-slate-700 bg-slate-800 px-3 py-2 font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200 sm:w-auto">Download JSON</button>
+          <button id="printButton" class="w-full rounded-full bg-cyan-400 px-3 py-2 font-semibold text-slate-950 transition hover:bg-cyan-300 sm:w-auto">Print / Save PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4 lg:p-5">
+      <div class="grid min-h-full gap-4 lg:grid-cols-[360px_minmax(0,1fr)_540px]">
+        <section id="assistantPanel" class="panel flex min-h-[540px] flex-col overflow-hidden rounded-3xl lg:min-h-0">
+          <div class="border-b border-slate-800/70 px-4 py-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.32em] text-cyan-300">AI Interview</p>
+                <h2 class="mt-1 text-lg font-semibold text-slate-50">Answer one question at a time</h2>
+              </div>
+              <span id="connectionStatus" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300">Waiting</span>
+            </div>
+          </div>
+
+          <div id="chatLog" class="soft-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"></div>
+
+          <div class="border-t border-slate-800/70 p-4">
+            <label for="chatInput" class="mb-2 block text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Your details</label>
+            <textarea id="chatInput" rows="4" class="soft-scroll w-full rounded-2xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" placeholder="Describe your background, paste your experience, or answer the question above."></textarea>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button id="sendButton" class="rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300">Send to AI</button>
+              <button id="nextQuestionButton" class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Ask next question</button>
+              <button id="polishButton" class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Polish CV</button>
+            </div>
+
+            <details class="mt-4 rounded-2xl border border-slate-800 bg-slate-950/35 p-3">
+              <summary class="cursor-pointer list-none text-sm font-semibold text-slate-200">AI settings</summary>
+              <div class="mt-3 grid gap-3">
+                <label class="grid gap-1 text-sm">
+                  <span class="text-slate-400">Gemini API key</span>
+                  <input id="apiKeyInput" type="password" class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-slate-100 outline-none focus:border-cyan-400" placeholder="Paste your Gemini key from Google AI Studio" />
+                </label>
+                <label class="grid gap-1 text-sm">
+                  <span class="text-slate-400">Model</span>
+                  <select id="modelSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-slate-100 outline-none focus:border-cyan-400">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                    <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+                  </select>
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-300">
+                  <input id="useAiToggle" type="checkbox" class="h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-400" checked />
+                  Use Gemini AI when a key is available
+                </label>
+                <p class="text-xs leading-5 text-slate-400">The key is saved locally in your browser only. Use the free Gemini API tier for the guided interviewer and professional rewrite flow.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button id="testAiButton" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Test AI</button>
+                  <button id="clearDraftButton" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Reset Draft</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="editorPanel" class="panel flex min-h-[540px] flex-col overflow-hidden rounded-3xl lg:min-h-0">
+          <div class="border-b border-slate-800/70 px-4 py-4">
+            <p class="text-[10px] uppercase tracking-[0.32em] text-cyan-300">CV Editor</p>
+            <h2 class="mt-1 text-lg font-semibold text-slate-50">Edit the form or let the AI fill it for you</h2>
+          </div>
+          <div id="editorRoot" class="soft-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4"></div>
+        </section>
+
+        <section id="previewPanel" class="panel flex min-h-[540px] flex-col overflow-hidden rounded-3xl lg:min-h-0">
+          <div class="border-b border-slate-800/70 px-4 py-4">
+            <p class="text-[10px] uppercase tracking-[0.32em] text-cyan-300">Live Preview</p>
+            <h2 class="mt-1 text-lg font-semibold text-slate-50">Printable, company-ready CV</h2>
+          </div>
+          <div class="soft-scroll min-h-0 flex-1 overflow-y-auto bg-slate-950/25 p-4 lg:p-5">
+            <div id="previewRoot" class="mx-auto"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cv-forge-ai-draft-v1';
+    const DEFAULT_MODEL = 'gemini-2.5-flash';
+    const AI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+    const aiResponseSchema = {
+      type: 'object',
+      properties: {
+        assistant_message: { type: 'string' },
+        next_question: { type: 'string' },
+        ready_for_review: { type: 'boolean' },
+        cv: {
+          type: 'object',
+          properties: {
+            personal: {
+              type: 'object',
+              properties: {
+                fullName: { type: 'string' },
+                headline: { type: 'string' },
+                email: { type: 'string' },
+                phone: { type: 'string' },
+                location: { type: 'string' },
+                website: { type: 'string' },
+                linkedin: { type: 'string' },
+                portfolio: { type: 'string' }
+              },
+              additionalProperties: true
+            },
+            summary: { type: 'string' },
+            skills: { type: 'string' },
+            experience: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  company: { type: 'string' },
+                  role: { type: 'string' },
+                  location: { type: 'string' },
+                  start: { type: 'string' },
+                  end: { type: 'string' },
+                  highlights: { type: 'string' }
+                },
+                additionalProperties: true
+              }
+            },
+            education: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  school: { type: 'string' },
+                  qualification: { type: 'string' },
+                  field: { type: 'string' },
+                  location: { type: 'string' },
+                  start: { type: 'string' },
+                  end: { type: 'string' },
+                  notes: { type: 'string' }
+                },
+                additionalProperties: true
+              }
+            },
+            projects: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  name: { type: 'string' },
+                  role: { type: 'string' },
+                  link: { type: 'string' },
+                  summary: { type: 'string' },
+                  highlights: { type: 'string' }
+                },
+                additionalProperties: true
+              }
+            },
+            certifications: { type: 'string' },
+            languages: { type: 'string' },
+            references: { type: 'string' }
+          },
+          additionalProperties: true
+        }
+      },
+      required: ['assistant_message', 'next_question', 'ready_for_review', 'cv'],
+      additionalProperties: false
+    };
+
+    const state = {
+      api: {
+        enabled: true,
+        key: '',
+        model: DEFAULT_MODEL
+      },
+      ai: {
+        busy: false,
+        messages: []
+      },
+      cv: createEmptyCv()
+    };
+
+    const elements = {
+      chatLog: document.getElementById('chatLog'),
+      chatInput: document.getElementById('chatInput'),
+      sendButton: document.getElementById('sendButton'),
+      nextQuestionButton: document.getElementById('nextQuestionButton'),
+      polishButton: document.getElementById('polishButton'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      modelSelect: document.getElementById('modelSelect'),
+      useAiToggle: document.getElementById('useAiToggle'),
+      testAiButton: document.getElementById('testAiButton'),
+      clearDraftButton: document.getElementById('clearDraftButton'),
+      saveButton: document.getElementById('saveButton'),
+      loadSampleButton: document.getElementById('loadSampleButton'),
+      downloadHtmlButton: document.getElementById('downloadHtmlButton'),
+      downloadJsonButton: document.getElementById('downloadJsonButton'),
+      printButton: document.getElementById('printButton'),
+      editorRoot: document.getElementById('editorRoot'),
+      previewRoot: document.getElementById('previewRoot'),
+      aiBadge: document.getElementById('aiBadge'),
+      connectionStatus: document.getElementById('connectionStatus')
+    };
+
+    function createEmptyExperience() {
+      return {
+        id: uid(),
+        company: '',
+        role: '',
+        location: '',
+        start: '',
+        end: '',
+        highlights: ''
+      };
+    }
+
+    function createEmptyEducation() {
+      return {
+        id: uid(),
+        school: '',
+        qualification: '',
+        field: '',
+        location: '',
+        start: '',
+        end: '',
+        notes: ''
+      };
+    }
+
+    function createEmptyProject() {
+      return {
+        id: uid(),
+        name: '',
+        role: '',
+        link: '',
+        summary: '',
+        highlights: ''
+      };
+    }
+
+    function createEmptyCv() {
+      return {
+        personal: {
+          fullName: '',
+          headline: '',
+          email: '',
+          phone: '',
+          location: '',
+          website: '',
+          linkedin: '',
+          portfolio: ''
+        },
+        summary: '',
+        skills: '',
+        experience: [createEmptyExperience()],
+        education: [createEmptyEducation()],
+        projects: [createEmptyProject()],
+        certifications: '',
+        languages: '',
+        references: ''
+      };
+    }
+
+    function createSampleCv() {
+      return {
+        personal: {
+          fullName: 'Amina Yusuf',
+          headline: 'Operations Coordinator',
+          email: 'amina.yusuf@email.com',
+          phone: '+1 555 018 2047',
+          location: 'Nairobi, Kenya',
+          website: 'https://aminayusuf.com',
+          linkedin: 'https://linkedin.com/in/aminayusuf',
+          portfolio: ''
+        },
+        summary: 'Detail-oriented operations professional with 5+ years of experience improving workflows, supporting cross-functional teams, and delivering reliable administrative and customer-facing outcomes. Known for calm execution, process improvement, and strong stakeholder communication.',
+        skills: 'Operations coordination, process improvement, stakeholder communication, reporting, documentation, Microsoft Office, Google Workspace, customer support, scheduling',
+        experience: [
+          {
+            id: uid(),
+            company: 'Brightway Services Ltd',
+            role: 'Operations Coordinator',
+            location: 'Nairobi, Kenya',
+            start: '2021',
+            end: 'Present',
+            highlights: `Coordinated daily operational workflows across three teams.
+Reduced response time on internal requests by introducing a simple tracking sheet and owner assignment process.
+Prepared clear weekly reports for leadership, improving visibility into outstanding work.`
+          },
+          {
+            id: uid(),
+            company: 'Metro Support Group',
+            role: 'Administrative Assistant',
+            location: 'Nairobi, Kenya',
+            start: '2019',
+            end: '2021',
+            highlights: `Managed scheduling, correspondence, and meeting logistics for a busy office.
+Maintained accurate records and supported invoice follow-up tasks.
+Helped standardize file naming and document retrieval for the team.`
+          }
+        ],
+        education: [
+          {
+            id: uid(),
+            school: 'East Africa University',
+            qualification: 'Bachelor of Business Administration',
+            field: 'Operations Management',
+            location: 'Nairobi, Kenya',
+            start: '2015',
+            end: '2019',
+            notes: 'Graduated with a focus on organizational systems and business communication.'
+          }
+        ],
+        projects: [
+          {
+            id: uid(),
+            name: 'Office Workflow Tracker',
+            role: 'Process Owner',
+            link: '',
+            summary: 'Built a lightweight tracker to monitor task ownership, deadlines, and follow-ups across internal requests.',
+            highlights: `Improved accountability and reduced missed follow-ups.
+Created a repeatable template that non-technical colleagues could maintain.`
+          }
+        ],
+        certifications: 'Project Management Fundamentals, Customer Service Excellence',
+        languages: 'English, Swahili',
+        references: 'Available on request'
+      };
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        return {
+          api: { enabled: true, key: '', model: DEFAULT_MODEL },
+          ai: {
+            busy: false,
+            messages: [
+              { role: 'assistant', text: 'I will guide you one question at a time and turn your answers into a professional CV.' },
+              { role: 'assistant', text: 'Start by telling me your full name, the job title you want on the CV, and your best contact details.' }
+            ]
+          },
+          cv: createEmptyCv()
+        };
+      }
+
+      try {
+        const parsed = JSON.parse(saved);
+        return normalizeLoadedState(parsed);
+      } catch (error) {
+        return {
+          api: { enabled: true, key: '', model: DEFAULT_MODEL },
+          ai: {
+            busy: false,
+            messages: [
+              { role: 'assistant', text: 'I will guide you one question at a time and turn your answers into a professional CV.' },
+              { role: 'assistant', text: 'Start by telling me your full name, the job title you want on the CV, and your best contact details.' }
+            ]
+          },
+          cv: createEmptyCv()
+        };
+      }
+    }
+
+    function normalizeLoadedState(parsed) {
+      const next = {
+        api: {
+          enabled: parsed?.api?.enabled !== false,
+          key: parsed?.api?.key || '',
+          model: parsed?.api?.model || DEFAULT_MODEL
+        },
+        ai: {
+          busy: false,
+          messages: Array.isArray(parsed?.ai?.messages) && parsed.ai.messages.length
+            ? parsed.ai.messages
+            : [
+                { role: 'assistant', text: 'I will guide you one question at a time and turn your answers into a professional CV.' },
+                { role: 'assistant', text: 'Start by telling me your full name, the job title you want on the CV, and your best contact details.' }
+              ]
+        },
+        cv: normalizeCv(parsed?.cv || createEmptyCv())
+      };
+
+      return next;
+    }
+
+    function normalizeCv(cv) {
+      const result = createEmptyCv();
+      if (!cv || typeof cv !== 'object') {
+        return result;
+      }
+
+      result.personal = {
+        ...result.personal,
+        ...(cv.personal && typeof cv.personal === 'object' ? cv.personal : {})
+      };
+      result.summary = typeof cv.summary === 'string' ? cv.summary : result.summary;
+      result.skills = typeof cv.skills === 'string' ? cv.skills : result.skills;
+      result.certifications = typeof cv.certifications === 'string' ? cv.certifications : result.certifications;
+      result.languages = typeof cv.languages === 'string' ? cv.languages : result.languages;
+      result.references = typeof cv.references === 'string' ? cv.references : result.references;
+
+      result.experience = Array.isArray(cv.experience) && cv.experience.length
+        ? cv.experience.map((item) => normalizeExperience(item)).filter(Boolean)
+        : [createEmptyExperience()];
+
+      result.education = Array.isArray(cv.education) && cv.education.length
+        ? cv.education.map((item) => normalizeEducation(item)).filter(Boolean)
+        : [createEmptyEducation()];
+
+      result.projects = Array.isArray(cv.projects) && cv.projects.length
+        ? cv.projects.map((item) => normalizeProject(item)).filter(Boolean)
+        : [createEmptyProject()];
+
+      if (!result.experience.length) result.experience = [createEmptyExperience()];
+      if (!result.education.length) result.education = [createEmptyEducation()];
+      if (!result.projects.length) result.projects = [createEmptyProject()];
+
+      return result;
+    }
+
+    function normalizeExperience(item) {
+      if (!item || typeof item !== 'object') return null;
+      return {
+        id: item.id || uid(),
+        company: stringOrEmpty(item.company),
+        role: stringOrEmpty(item.role),
+        location: stringOrEmpty(item.location),
+        start: stringOrEmpty(item.start),
+        end: stringOrEmpty(item.end),
+        highlights: stringOrEmpty(item.highlights)
+      };
+    }
+
+    function normalizeEducation(item) {
+      if (!item || typeof item !== 'object') return null;
+      return {
+        id: item.id || uid(),
+        school: stringOrEmpty(item.school),
+        qualification: stringOrEmpty(item.qualification),
+        field: stringOrEmpty(item.field),
+        location: stringOrEmpty(item.location),
+        start: stringOrEmpty(item.start),
+        end: stringOrEmpty(item.end),
+        notes: stringOrEmpty(item.notes)
+      };
+    }
+
+    function normalizeProject(item) {
+      if (!item || typeof item !== 'object') return null;
+      return {
+        id: item.id || uid(),
+        name: stringOrEmpty(item.name),
+        role: stringOrEmpty(item.role),
+        link: stringOrEmpty(item.link),
+        summary: stringOrEmpty(item.summary),
+        highlights: stringOrEmpty(item.highlights)
+      };
+    }
+
+    function stringOrEmpty(value) {
+      return typeof value === 'string' ? value : '';
+    }
+
+    function uid() {
+      return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function nl2br(value) {
+      return escapeHtml(value).replace(/\n/g, '<br>');
+    }
+
+    function cleanText(value) {
+      return String(value ?? '').trim();
+    }
+
+    function splitItems(value) {
+      return cleanText(value)
+        .split(/[\n,;|]+/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+    }
+
+    function splitBullets(value) {
+      return cleanText(value)
+        .split(/\n+/)
+        .map((line) => line.replace(/^[-*•]\s*/, '').trim())
+        .filter(Boolean);
+    }
+
+    function hasContent(value) {
+      return cleanText(value).length > 0;
+    }
+
+    function safeUrl(value) {
+      const text = cleanText(value);
+      if (!text) return '';
+      try {
+        const parsed = new URL(text);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+      } catch (error) {
+        return '';
+      }
+      return '';
+    }
+
+    function setDraft(value) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    }
+
+    function saveDraft() {
+      setDraft(state);
+    }
+
+    function flashPreview() {
+      elements.previewRoot.classList.remove('fade-flash');
+      void elements.previewRoot.offsetWidth;
+      elements.previewRoot.classList.add('fade-flash');
+    }
+
+    function setStatus(text, tone = 'neutral') {
+      const toneClasses = {
+        neutral: 'border-slate-700 bg-slate-900 text-slate-300',
+        ready: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+        busy: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+        error: 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+      };
+      elements.connectionStatus.className = `rounded-full border px-3 py-1 text-xs ${toneClasses[tone] || toneClasses.neutral}`;
+      elements.connectionStatus.textContent = text;
+    }
+
+    function updateAiBadge() {
+      const enabled = state.api.enabled && hasContent(state.api.key);
+      elements.aiBadge.className = enabled
+        ? 'inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300'
+        : 'inline-flex items-center rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-slate-300';
+      elements.aiBadge.textContent = enabled ? `Gemini ready · ${state.api.model}` : 'Local mode';
+      setStatus(enabled ? 'Gemini ready' : 'Local mode', enabled ? 'ready' : 'neutral');
+      elements.apiKeyInput.value = state.api.key;
+      elements.modelSelect.value = state.api.model;
+      elements.useAiToggle.checked = state.api.enabled;
+    }
+
+    function renderChat() {
+      const messages = state.ai.messages.map((message) => {
+        const isAssistant = message.role === 'assistant';
+        const bubbleClass = isAssistant
+          ? 'ml-0 mr-10 rounded-2xl rounded-tl-md border border-slate-700 bg-slate-900/80 text-slate-100'
+          : 'ml-10 mr-0 rounded-2xl rounded-tr-md border border-cyan-400/20 bg-cyan-400/10 text-slate-100';
+        return `
+          <div class="${bubbleClass} px-4 py-3 text-sm leading-6 shadow-sm">
+            <div class="mb-1 text-[10px] font-semibold uppercase tracking-[0.24em] ${isAssistant ? 'text-cyan-300' : 'text-cyan-200/70'}">${isAssistant ? 'Assistant' : 'You'}</div>
+            <div class="whitespace-pre-wrap">${escapeHtml(message.text)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const typing = state.ai.busy
+        ? `
+          <div class="ml-0 mr-10 rounded-2xl rounded-tl-md border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-slate-300">
+            <div class="mb-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">Assistant</div>
+            <span class="typing-dots" aria-label="Assistant typing"><span></span><span></span><span></span></span>
+          </div>
+        `
+        : '';
+
+      elements.chatLog.innerHTML = messages + typing;
+      requestAnimationFrame(() => {
+        elements.chatLog.scrollTop = elements.chatLog.scrollHeight;
+      });
+    }
+
+    function renderEditor() {
+      const cv = state.cv;
+
+      elements.editorRoot.innerHTML = `
+        <form id="cvForm" class="space-y-6">
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Personal</h3>
+                <p class="text-xs text-slate-400">Use your full legal name and target title.</p>
+              </div>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              ${inputField('Full name', 'personal.fullName', cv.personal.fullName, 'John Smith')}
+              ${inputField('Headline', 'personal.headline', cv.personal.headline, 'Customer Success Specialist')}
+              ${inputField('Email', 'personal.email', cv.personal.email, 'name@email.com')}
+              ${inputField('Phone', 'personal.phone', cv.personal.phone, '+1 555 123 4567')}
+              ${inputField('Location', 'personal.location', cv.personal.location, 'City, Country')}
+              ${inputField('Website', 'personal.website', cv.personal.website, 'https://example.com')}
+              ${inputField('LinkedIn', 'personal.linkedin', cv.personal.linkedin, 'https://linkedin.com/in/name')}
+              ${inputField('Portfolio', 'personal.portfolio', cv.personal.portfolio, 'https://portfolio.com')}
+            </div>
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Professional Summary</h3>
+                <p class="text-xs text-slate-400">Short, focused, and easy to scan.</p>
+              </div>
+            </div>
+            ${textareaField('summary', cv.summary, 'A concise 3 to 4 sentence professional summary...', 5)}
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Skills</h3>
+                <p class="text-xs text-slate-400">Separate by commas or new lines.</p>
+              </div>
+            </div>
+            ${textareaField('skills', cv.skills, 'JavaScript, Excel, team leadership, reporting', 4)}
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Experience</h3>
+                <p class="text-xs text-slate-400">Each bullet can start with an action verb and a result.</p>
+              </div>
+              <button type="button" data-action="add-experience" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Add experience</button>
+            </div>
+            <div class="space-y-4">
+              ${cv.experience.map((entry, index) => experienceEntryMarkup(entry, index)).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Education</h3>
+                <p class="text-xs text-slate-400">Keep it concise and relevant.</p>
+              </div>
+              <button type="button" data-action="add-education" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Add education</button>
+            </div>
+            <div class="space-y-4">
+              ${cv.education.map((entry, index) => educationEntryMarkup(entry, index)).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Projects</h3>
+                <p class="text-xs text-slate-400">Optional but useful for showing impact.</p>
+              </div>
+              <button type="button" data-action="add-project" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-200">Add project</button>
+            </div>
+            <div class="space-y-4">
+              ${cv.projects.map((entry, index) => projectEntryMarkup(entry, index)).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Certifications</h3>
+            ${textareaField('certifications', cv.certifications, 'PMP, Google Workspace Certification', 3)}
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Languages</h3>
+            ${textareaField('languages', cv.languages, 'English, Swahili', 3)}
+          </section>
+
+          <section class="space-y-3 border-t border-slate-800/80 pt-5 pb-2">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">References</h3>
+            ${textareaField('references', cv.references, 'Available on request', 3)}
+          </section>
+        </form>
+      `;
+    }
+
+    function inputField(label, path, value, placeholder) {
+      return `
+        <label class="grid gap-1 text-sm">
+          <span class="text-slate-400">${escapeHtml(label)}</span>
+          <input data-path="${escapeHtml(path)}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" class="rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+        </label>
+      `;
+    }
+
+    function textareaField(path, value, placeholder, rows = 4) {
+      return `
+        <textarea data-path="${escapeHtml(path)}" rows="${rows}" placeholder="${escapeHtml(placeholder)}" class="soft-scroll w-full rounded-2xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">${escapeHtml(value)}</textarea>
+      `;
+    }
+
+    function experienceEntryMarkup(entry, index) {
+      return `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-semibold text-slate-100">Experience ${index + 1}</h4>
+              <p class="text-xs text-slate-400">Format your achievements as short, strong bullets.</p>
+            </div>
+            <button type="button" data-action="remove-experience" data-index="${index}" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-rose-400 hover:text-rose-200">Remove</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            ${inputListField('experience', index, 'company', entry.company, 'Company')}
+            ${inputListField('experience', index, 'role', entry.role, 'Role')}
+            ${inputListField('experience', index, 'location', entry.location, 'Location')}
+            ${inputListField('experience', index, 'start', entry.start, 'Start date')}
+            ${inputListField('experience', index, 'end', entry.end, 'End date')}
+            <div class="sm:col-span-2">
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-400">Highlights</span>
+                <textarea data-list="experience" data-index="${index}" data-field="highlights" rows="4" placeholder="One bullet per line" class="soft-scroll w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">${escapeHtml(entry.highlights)}</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function educationEntryMarkup(entry, index) {
+      return `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-semibold text-slate-100">Education ${index + 1}</h4>
+              <p class="text-xs text-slate-400">Keep it factual and relevant to the role.</p>
+            </div>
+            <button type="button" data-action="remove-education" data-index="${index}" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-rose-400 hover:text-rose-200">Remove</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            ${inputListField('education', index, 'school', entry.school, 'School / University')}
+            ${inputListField('education', index, 'qualification', entry.qualification, 'Qualification')}
+            ${inputListField('education', index, 'field', entry.field, 'Field of study')}
+            ${inputListField('education', index, 'location', entry.location, 'Location')}
+            ${inputListField('education', index, 'start', entry.start, 'Start date')}
+            ${inputListField('education', index, 'end', entry.end, 'End date')}
+            <div class="sm:col-span-2">
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-400">Notes</span>
+                <textarea data-list="education" data-index="${index}" data-field="notes" rows="3" placeholder="Honors, focus, or relevant coursework" class="soft-scroll w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">${escapeHtml(entry.notes)}</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function projectEntryMarkup(entry, index) {
+      return `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-semibold text-slate-100">Project ${index + 1}</h4>
+              <p class="text-xs text-slate-400">Show initiative, scope, and result.</p>
+            </div>
+            <button type="button" data-action="remove-project" data-index="${index}" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-rose-400 hover:text-rose-200">Remove</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            ${inputListField('projects', index, 'name', entry.name, 'Project name')}
+            ${inputListField('projects', index, 'role', entry.role, 'Your role')}
+            ${inputListField('projects', index, 'link', entry.link, 'Link')}
+            <div class="sm:col-span-2">
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-400">Summary</span>
+                <textarea data-list="projects" data-index="${index}" data-field="summary" rows="3" placeholder="What did you build or improve?" class="soft-scroll w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">${escapeHtml(entry.summary)}</textarea>
+              </label>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-400">Highlights</span>
+                <textarea data-list="projects" data-index="${index}" data-field="highlights" rows="3" placeholder="One line per bullet" class="soft-scroll w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">${escapeHtml(entry.highlights)}</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function inputListField(listName, index, field, value, placeholder) {
+      return `
+        <label class="grid gap-1 text-sm">
+          <span class="text-slate-400">${escapeHtml(field.charAt(0).toUpperCase() + field.slice(1))}</span>
+          <input data-list="${listName}" data-index="${index}" data-field="${field}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" class="rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+        </label>
+      `;
+    }
+
+    function renderPreview(shouldFlash = true) {
+      elements.previewRoot.innerHTML = buildPreviewMarkup(state.cv);
+      if (shouldFlash) {
+        flashPreview();
+      }
+    }
+
+    function buildPreviewMarkup(cv) {
+      const personal = cv.personal || {};
+      const name = cleanText(personal.fullName);
+      const headline = cleanText(personal.headline);
+      const contactParts = [];
+
+      if (hasContent(personal.email)) contactParts.push(`<a href="mailto:${escapeHtml(personal.email)}">${escapeHtml(personal.email)}</a>`);
+      if (hasContent(personal.phone)) contactParts.push(`<a href="tel:${escapeHtml(personal.phone)}">${escapeHtml(personal.phone)}</a>`);
+      if (hasContent(personal.location)) contactParts.push(`<span>${escapeHtml(personal.location)}</span>`);
+      if (safeUrl(personal.website)) contactParts.push(`<a href="${escapeHtml(safeUrl(personal.website))}" target="_blank" rel="noreferrer">Website</a>`);
+      if (safeUrl(personal.linkedin)) contactParts.push(`<a href="${escapeHtml(safeUrl(personal.linkedin))}" target="_blank" rel="noreferrer">LinkedIn</a>`);
+      if (safeUrl(personal.portfolio)) contactParts.push(`<a href="${escapeHtml(safeUrl(personal.portfolio))}" target="_blank" rel="noreferrer">Portfolio</a>`);
+
+      const sections = [];
+
+      sections.push(`
+        <header>
+          <h1 class="resume-name">${escapeHtml(name || 'Your Name')}</h1>
+          ${headline ? `<div class="resume-headline">${escapeHtml(headline)}</div>` : ''}
+          ${contactParts.length ? `<div class="resume-contact">${contactParts.join('<span aria-hidden="true">|</span>')}</div>` : ''}
+        </header>
+      `);
+
+      if (hasContent(cv.summary)) {
+        sections.push(sectionMarkup('Professional Summary', `<p>${nl2br(cv.summary)}</p>`));
+      }
+
+      const skills = splitItems(cv.skills);
+      if (skills.length) {
+        sections.push(sectionMarkup('Skills', `<p>${escapeHtml(skills.join(' | '))}</p>`));
+      }
+
+      const experienceMarkup = (cv.experience || [])
+        .map((entry) => {
+          const bullets = splitBullets(entry.highlights);
+          const title = [entry.role, entry.company].filter(Boolean).join(' at ');
+          const subtitle = [entry.location, formatRange(entry.start, entry.end)].filter(Boolean).join(' | ');
+          return hasAnyExperience(entry)
+            ? `
+              <div class="resume-entry">
+                <div class="resume-entry-title">
+                  <span>${escapeHtml(title || 'Role')}</span>
+                  <span>${escapeHtml(formatRange(entry.start, entry.end))}</span>
+                </div>
+                ${subtitle ? `<div class="resume-entry-subtitle">${escapeHtml(subtitle)}</div>` : ''}
+                ${bullets.length ? `<ul class="resume-bullets">${bullets.map((bullet) => `<li>${nl2br(bullet)}</li>`).join('')}</ul>` : ''}
+              </div>
+            `
+            : '';
+        })
+        .filter(Boolean)
+        .join('');
+      if (experienceMarkup) {
+        sections.push(sectionMarkup('Experience', experienceMarkup));
+      }
+
+      const educationMarkup = (cv.education || [])
+        .map((entry) => {
+          if (!hasAnyEducation(entry)) return '';
+          const title = [entry.qualification, entry.field].filter(Boolean).join(' in ');
+          const subtitle = [entry.school, entry.location, formatRange(entry.start, entry.end)].filter(Boolean).join(' | ');
+          return `
+            <div class="resume-entry">
+              <div class="resume-entry-title">
+                <span>${escapeHtml(title || entry.school || 'Education')}</span>
+                <span>${escapeHtml(formatRange(entry.start, entry.end))}</span>
+              </div>
+              ${subtitle ? `<div class="resume-entry-subtitle">${escapeHtml(subtitle)}</div>` : ''}
+              ${hasContent(entry.notes) ? `<p class="mt-1 text-[9.5pt] text-slate-700">${nl2br(entry.notes)}</p>` : ''}
+            </div>
+          `;
+        })
+        .filter(Boolean)
+        .join('');
+      if (educationMarkup) {
+        sections.push(sectionMarkup('Education', educationMarkup));
+      }
+
+      const projectMarkup = (cv.projects || [])
+        .map((entry) => {
+          if (!hasAnyProject(entry)) return '';
+          const bullets = splitBullets(entry.highlights);
+          return `
+            <div class="resume-entry">
+              <div class="resume-entry-title">
+                <span>${escapeHtml(entry.name || 'Project')}</span>
+                <span>${escapeHtml(entry.role || '')}</span>
+              </div>
+              ${hasContent(entry.link) && safeUrl(entry.link) ? `<div class="resume-entry-subtitle"><a href="${escapeHtml(safeUrl(entry.link))}" target="_blank" rel="noreferrer">${escapeHtml(entry.link)}</a></div>` : ''}
+              ${hasContent(entry.summary) ? `<p class="mt-1 text-[9.5pt] text-slate-700">${nl2br(entry.summary)}</p>` : ''}
+              ${bullets.length ? `<ul class="resume-bullets">${bullets.map((bullet) => `<li>${nl2br(bullet)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `;
+        })
+        .filter(Boolean)
+        .join('');
+      if (projectMarkup) {
+        sections.push(sectionMarkup('Projects', projectMarkup));
+      }
+
+      const certs = splitItems(cv.certifications);
+      if (certs.length) {
+        sections.push(sectionMarkup('Certifications', `<p>${escapeHtml(certs.join(' | '))}</p>`));
+      }
+
+      const languages = splitItems(cv.languages);
+      if (languages.length) {
+        sections.push(sectionMarkup('Languages', `<p>${escapeHtml(languages.join(' | '))}</p>`));
+      }
+
+      if (hasContent(cv.references)) {
+        sections.push(sectionMarkup('References', `<p>${nl2br(cv.references)}</p>`));
+      }
+
+      const body = sections.join('');
+      return `
+        <article class="resume-document">
+          <div class="resume-page">
+            ${body || '<p style="color:#475569; font-size:11pt;">Start the interview or edit the form to build your CV.</p>'}
+          </div>
+        </article>
+      `;
+    }
+
+    function sectionMarkup(title, innerHtml) {
+      return `
+        <section class="resume-section">
+          <h2 class="resume-section-title">${escapeHtml(title)}</h2>
+          ${innerHtml}
+        </section>
+      `;
+    }
+
+    function formatRange(start, end) {
+      const left = cleanText(start);
+      const right = cleanText(end);
+      if (left && right) return `${left} - ${right}`;
+      return left || right || '';
+    }
+
+    function hasAnyExperience(entry) {
+      return [entry.company, entry.role, entry.location, entry.start, entry.end, entry.highlights].some(hasContent);
+    }
+
+    function hasAnyEducation(entry) {
+      return [entry.school, entry.qualification, entry.field, entry.location, entry.start, entry.end, entry.notes].some(hasContent);
+    }
+
+    function hasAnyProject(entry) {
+      return [entry.name, entry.role, entry.link, entry.summary, entry.highlights].some(hasContent);
+    }
+
+    function buildStandaloneDocument(cv) {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(cv.personal?.fullName || 'CV')}</title>
+  <style>
+    body { margin: 0; background: #fff; color: #0f172a; font-family: Arial, Helvetica, sans-serif; }
+    .resume-document { width: 100%; max-width: 210mm; margin: 0 auto; background: #fff; color: #0f172a; }
+    .resume-page { padding: 18mm; font-size: 10.5pt; line-height: 1.45; }
+    .resume-name { font-size: 24pt; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; margin: 0; }
+    .resume-headline { margin-top: 6px; font-size: 11.5pt; color: #0f766e; font-weight: 600; }
+    .resume-contact { margin-top: 12px; color: #334155; font-size: 9.5pt; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+    .resume-contact a { color: inherit; text-decoration: none; }
+    .resume-section { margin-top: 16px; break-inside: avoid; page-break-inside: avoid; }
+    .resume-section-title { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #0f766e; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 10px; }
+    .resume-entry { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+    .resume-entry-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 700; color: #0f172a; }
+    .resume-entry-subtitle { font-size: 9.5pt; color: #475569; margin-top: 2px; }
+    .resume-bullets { margin: 6px 0 0 17px; padding: 0; color: #1e293b; }
+    .resume-bullets li { margin: 0 0 4px; }
+    @page { size: A4; margin: 12mm; }
+  </style>
+</head>
+<body>
+  ${buildPreviewMarkup(cv)}
+</body>
+</html>`;
+    }
+
+    function getCurrentCv() {
+      return normalizeCv(state.cv);
+    }
+
+    function setCv(nextCv) {
+      state.cv = normalizeCv(nextCv);
+      renderEditor();
+      renderPreview();
+      saveDraft();
+    }
+
+    function setAiMessages(nextMessages) {
+      state.ai.messages = nextMessages;
+      renderChat();
+      saveDraft();
+    }
+
+    function appendMessage(role, text) {
+      state.ai.messages.push({ role, text });
+      renderChat();
+      saveDraft();
+    }
+
+    function setBusy(value) {
+      state.ai.busy = value;
+      renderChat();
+      setStatus(value ? 'AI thinking' : (state.api.enabled && hasContent(state.api.key) ? 'Gemini ready' : 'Local mode'), value ? 'busy' : (state.api.enabled && hasContent(state.api.key) ? 'ready' : 'neutral'));
+    }
+
+    function updateApiState() {
+      state.api.key = elements.apiKeyInput.value.trim();
+      state.api.model = elements.modelSelect.value;
+      state.api.enabled = elements.useAiToggle.checked;
+      updateAiBadge();
+      saveDraft();
+    }
+
+    function localQuestionForCv(cv) {
+      if (!hasContent(cv.personal.fullName) || !hasContent(cv.personal.headline)) {
+        return 'Tell me your full name, the job title you want on the CV, and the role you are targeting.';
+      }
+      if (!hasContent(cv.personal.email) || !hasContent(cv.personal.phone) || !hasContent(cv.personal.location)) {
+        return 'What are your email, phone number, and current location?';
+      }
+      if (!hasContent(cv.summary)) {
+        return 'Give me a short professional summary or a few sentences about your background and strengths.';
+      }
+      if (!(cv.experience || []).some((entry) => hasAnyExperience(entry))) {
+        return 'Tell me about your most recent job: company, role, dates, and 2 or 3 achievements.';
+      }
+      if (!(cv.education || []).some((entry) => hasAnyEducation(entry))) {
+        return 'What is your highest education qualification, school, field of study, and years attended?';
+      }
+      if (!hasContent(cv.skills)) {
+        return 'List your top skills and tools, separated by commas.';
+      }
+      if (!(cv.projects || []).some((entry) => hasAnyProject(entry))) {
+        return 'Share one project or achievement that shows your impact at work.';
+      }
+      if (!hasContent(cv.certifications)) {
+        return 'Do you have any certifications, trainings, or licenses to include?';
+      }
+      return 'Your CV is ready for review. Do you want it more ATS focused, more executive, or tailored for a specific company?';
+    }
+
+    function localReply(userText) {
+      applyHeuristicCvUpdate(userText);
+      const question = localQuestionForCv(state.cv);
+      return {
+        assistant_message: 'I have captured the details you shared and updated the CV draft.',
+        next_question: question,
+        ready_for_review: question.includes('ready for review'),
+        cv: null
+      };
+    }
+
+    function applyHeuristicCvUpdate(text) {
+      const input = cleanText(text);
+      if (!input) return;
+
+      const nextCv = getCurrentCv();
+
+      const email = input.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (email && !hasContent(nextCv.personal.email)) nextCv.personal.email = email[0];
+
+      const phone = input.match(/(?:\+?\d[\d\s().-]{7,}\d)/);
+      if (phone && !hasContent(nextCv.personal.phone)) nextCv.personal.phone = phone[0].trim();
+
+      const url = input.match(/https?:\/\/[^\s)]+/i);
+      if (url && !hasContent(nextCv.personal.website)) nextCv.personal.website = url[0];
+
+      if (!hasContent(nextCv.personal.fullName)) {
+        const nameMatch = input.match(/my name is\s+([A-Z][A-Za-z'\-]+(?:\s+[A-Z][A-Za-z'\-]+){1,3})/i) ||
+          input.match(/^([A-Z][A-Za-z'\-]+(?:\s+[A-Z][A-Za-z'\-]+){1,3})$/);
+        if (nameMatch) nextCv.personal.fullName = nameMatch[1];
+      }
+
+      if (!hasContent(nextCv.personal.headline)) {
+        const roleMatch = input.match(/(?:role|title|position|targeting|looking for)\s+(?:a\s+)?([A-Za-z][A-Za-z0-9 &/\-]{3,60})/i);
+        if (roleMatch) nextCv.personal.headline = roleMatch[1].trim();
+      }
+
+      if (!hasContent(nextCv.summary) && input.length > 80) {
+        nextCv.summary = input;
+      }
+
+      const skillKeywords = input.split(/\n+/).filter((line) => /skills?|tools?|excel|office|javascript|python|management|support|sales|marketing/i.test(line));
+      if (skillKeywords.length && !hasContent(nextCv.skills)) {
+        nextCv.skills = skillKeywords.join(', ');
+      }
+
+      if (!hasAnyExperience(nextCv.experience[0]) && /company|worked|employed|experience|as a|as an|at\s+/i.test(input)) {
+        nextCv.experience[0].highlights = input;
+      }
+
+      setCv(nextCv);
+    }
+
+    function sanitizePatchCv(patchCv) {
+      const nextCv = getCurrentCv();
+      if (!patchCv || typeof patchCv !== 'object') return nextCv;
+
+      if (patchCv.personal && typeof patchCv.personal === 'object') {
+        for (const key of ['fullName', 'headline', 'email', 'phone', 'location', 'website', 'linkedin', 'portfolio']) {
+          if (hasContent(patchCv.personal[key])) nextCv.personal[key] = cleanText(patchCv.personal[key]);
+        }
+      }
+
+      for (const key of ['summary', 'skills', 'certifications', 'languages', 'references']) {
+        if (hasContent(patchCv[key])) nextCv[key] = cleanText(patchCv[key]);
+      }
+
+      if (Array.isArray(patchCv.experience) && patchCv.experience.some((item) => hasContent(item?.company) || hasContent(item?.role) || hasContent(item?.highlights))) {
+        nextCv.experience = patchCv.experience.map((item) => normalizeExperience(item)).filter(Boolean);
+      }
+
+      if (Array.isArray(patchCv.education) && patchCv.education.some((item) => hasContent(item?.school) || hasContent(item?.qualification) || hasContent(item?.notes))) {
+        nextCv.education = patchCv.education.map((item) => normalizeEducation(item)).filter(Boolean);
+      }
+
+      if (Array.isArray(patchCv.projects) && patchCv.projects.some((item) => hasContent(item?.name) || hasContent(item?.summary) || hasContent(item?.highlights))) {
+        nextCv.projects = patchCv.projects.map((item) => normalizeProject(item)).filter(Boolean);
+      }
+
+      return nextCv;
+    }
+
+    async function submitToAi(userText, options = {}) {
+      updateApiState();
+      const keyReady = state.api.enabled && hasContent(state.api.key);
+
+      if (!keyReady) {
+        const reply = localReply(userText);
+        applyReply(reply, userText);
+        return;
+      }
+
+      setBusy(true);
+
+      const promptContext = {
+        currentCv: getCurrentCv(),
+        intent: options.intent || 'continue_interview',
+        latestUserMessage: userText,
+        instructions: [
+          'Act as a senior CV writer and interview guide.',
+          'Never invent facts. If something is unclear or missing, ask a short follow-up question.',
+          'Rewrite all captured text in professional, concise, ATS-friendly language.',
+          'Return only JSON that matches the schema.',
+          'Preserve existing facts unless the user clearly updates them.',
+          'Use a helpful, direct tone.'
+        ]
+      };
+
+      const messages = [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `Context JSON:\n${JSON.stringify(promptContext, null, 2)}`
+            }
+          ]
+        }
+      ];
+
+      const body = {
+        contents: messages,
+        generationConfig: {
+          temperature: 0.25,
+          responseMimeType: 'application/json',
+          responseJsonSchema: aiResponseSchema
+        }
+      };
+
+      try {
+        const response = await fetch(`${AI_BASE_URL}/${encodeURIComponent(state.api.model)}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': state.api.key
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+          const details = await response.text();
+          throw new Error(`Gemini request failed (${response.status}): ${details.slice(0, 220)}`);
+        }
+
+        const data = await response.json();
+        const text = extractModelText(data);
+        const parsed = JSON.parse(text);
+        applyReply(parsed, userText);
+      } catch (error) {
+        console.error(error);
+        setBusy(false);
+        appendMessage('assistant', `I could not reach Gemini, so I switched to local guidance. Reason: ${error.message}`);
+        const reply = localReply(userText);
+        applyReply(reply, userText);
+      }
+    }
+
+    function extractModelText(data) {
+      const firstCandidate = Array.isArray(data?.candidates) ? data.candidates[0] : data?.candidates;
+      const parts = firstCandidate?.content?.parts;
+      if (typeof parts === 'string') return parts;
+      if (Array.isArray(parts)) {
+        return parts.map((part) => part?.text || '').join('').trim();
+      }
+      if (typeof parts?.text === 'string') return parts.text;
+      if (typeof data?.text === 'string') return data.text;
+      return JSON.stringify(data);
+    }
+
+    function applyReply(reply, userText) {
+      const assistantMessage = reply?.assistant_message || 'I have updated the draft.';
+      const nextQuestion = reply?.next_question || localQuestionForCv(state.cv);
+      const combined = nextQuestion ? `${assistantMessage}\n\nNext question: ${nextQuestion}` : assistantMessage;
+
+      if (reply?.cv) {
+        setCv(sanitizePatchCv(reply.cv));
+      }
+
+      if (userText) {
+        appendMessage('user', userText);
+      }
+
+      appendMessage('assistant', combined);
+      setBusy(false);
+    }
+
+    async function sendCurrentMessage(options = {}) {
+      const text = cleanText(elements.chatInput.value);
+      if (!text && !options.askNext) return;
+
+      if (options.askNext) {
+        elements.chatInput.value = '';
+        await submitToAi('', { intent: 'ask_next_question' });
+        return;
+      }
+
+      elements.chatInput.value = '';
+      await submitToAi(text, { intent: 'analyze_and_update' });
+    }
+
+    async function runPolishFlow() {
+      updateApiState();
+      const keyReady = state.api.enabled && hasContent(state.api.key);
+      const currentCv = getCurrentCv();
+
+      const prompt = keyReady
+        ? 'Rewrite the current CV into a polished, professional, ATS-friendly version. Keep every true fact, improve wording, and return the full CV JSON only.'
+        : 'Polish the current CV using local rules and professional wording.';
+
+      if (!keyReady) {
+        const nextCv = getCurrentCv();
+        nextCv.summary = nextCv.summary || 'Professional candidate with a track record of reliable execution, clear communication, and measurable contributions.';
+        nextCv.skills = splitItems(nextCv.skills).join(', ');
+        nextCv.experience = nextCv.experience.map((entry) => ({
+          ...entry,
+          highlights: splitBullets(entry.highlights).map((line) => line.replace(/^Improved /i, 'Improved ').replace(/^Managed /i, 'Managed ')).join('\n')
+        }));
+        setCv(nextCv);
+        appendMessage('assistant', 'I polished the draft locally. You can still connect Gemini for a deeper rewrite.');
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const response = await fetch(`${AI_BASE_URL}/${encodeURIComponent(state.api.model)}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': state.api.key
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `Current CV JSON:\n${JSON.stringify(currentCv, null, 2)}\n\nTask: ${prompt}` }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: 'application/json',
+              responseJsonSchema: aiResponseSchema
+            }
+          })
+        });
+
+        if (!response.ok) {
+          const details = await response.text();
+          throw new Error(`Gemini request failed (${response.status}): ${details.slice(0, 220)}`);
+        }
+
+        const data = await response.json();
+        const text = extractModelText(data);
+        const parsed = JSON.parse(text);
+        if (parsed?.cv) {
+          setCv(sanitizePatchCv(parsed.cv));
+        }
+        appendMessage('assistant', parsed?.assistant_message || 'Your CV has been polished professionally.');
+      } catch (error) {
+        console.error(error);
+        appendMessage('assistant', `Polish failed, so I kept the local version. Reason: ${error.message}`);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function testAi() {
+      updateApiState();
+      if (!(state.api.enabled && hasContent(state.api.key))) {
+        appendMessage('assistant', 'Add a Gemini API key first, then test again.');
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const response = await fetch(`${AI_BASE_URL}/${encodeURIComponent(state.api.model)}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': state.api.key
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Reply with a short JSON object that says the API key is working.' }] }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json',
+              responseJsonSchema: {
+                type: 'object',
+                properties: {
+                  ok: { type: 'boolean' },
+                  message: { type: 'string' }
+                },
+                required: ['ok', 'message'],
+                additionalProperties: true
+              }
+            }
+          })
+        });
+
+        if (!response.ok) {
+          const details = await response.text();
+          throw new Error(`Gemini request failed (${response.status}): ${details.slice(0, 220)}`);
+        }
+
+        const data = await response.json();
+        const text = extractModelText(data);
+        const parsed = JSON.parse(text);
+        appendMessage('assistant', parsed.message || 'Gemini responded successfully.');
+      } catch (error) {
+        appendMessage('assistant', `Gemini test failed: ${error.message}`);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function handleEditorInput(event) {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement)) return;
+
+      const nextCv = getCurrentCv();
+
+      if (target.dataset.path) {
+        setDeepValue(nextCv, target.dataset.path, target.value);
+      }
+
+      if (target.dataset.list) {
+        const listName = target.dataset.list;
+        const index = Number(target.dataset.index);
+        const field = target.dataset.field;
+        if (Array.isArray(nextCv[listName]) && nextCv[listName][index]) {
+          nextCv[listName][index][field] = target.value;
+        }
+      }
+
+      state.cv = normalizeCv(nextCv);
+      renderPreview();
+      saveDraft();
+    }
+
+    function setDeepValue(obj, path, value) {
+      const parts = path.split('.');
+      let cursor = obj;
+      for (let i = 0; i < parts.length - 1; i += 1) {
+        cursor = cursor[parts[i]];
+      }
+      cursor[parts[parts.length - 1]] = value;
+    }
+
+    function handleEditorClick(event) {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+
+      const action = button.dataset.action;
+      const nextCv = getCurrentCv();
+
+      if (action === 'add-experience') nextCv.experience.push(createEmptyExperience());
+      if (action === 'add-education') nextCv.education.push(createEmptyEducation());
+      if (action === 'add-project') nextCv.projects.push(createEmptyProject());
+
+      if (action === 'remove-experience') {
+        const index = Number(button.dataset.index);
+        nextCv.experience.splice(index, 1);
+        if (!nextCv.experience.length) nextCv.experience.push(createEmptyExperience());
+      }
+
+      if (action === 'remove-education') {
+        const index = Number(button.dataset.index);
+        nextCv.education.splice(index, 1);
+        if (!nextCv.education.length) nextCv.education.push(createEmptyEducation());
+      }
+
+      if (action === 'remove-project') {
+        const index = Number(button.dataset.index);
+        nextCv.projects.splice(index, 1);
+        if (!nextCv.projects.length) nextCv.projects.push(createEmptyProject());
+      }
+
+      setCv(nextCv);
+    }
+
+    function downloadBlob(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadHtml() {
+      const html = buildStandaloneDocument(getCurrentCv());
+      const fileName = `${slugify(state.cv.personal.fullName || 'cv')}.html`;
+      downloadBlob(fileName, html, 'text/html');
+    }
+
+    function downloadJson() {
+      const fileName = `${slugify(state.cv.personal.fullName || 'cv')}.json`;
+      downloadBlob(fileName, JSON.stringify(getCurrentCv(), null, 2), 'application/json');
+    }
+
+    function slugify(value) {
+      return cleanText(value)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'cv';
+    }
+
+    function openPrintWindow() {
+      const html = buildStandaloneDocument(getCurrentCv());
+      const popup = window.open('', '_blank', 'noopener,noreferrer,width=900,height=1200');
+      if (!popup) {
+        appendMessage('assistant', 'Your browser blocked the print window. Please allow popups and try again.');
+        return;
+      }
+
+      popup.document.open();
+      popup.document.write(html);
+      popup.document.close();
+
+      const waitForLoad = () => {
+        try {
+          popup.focus();
+          popup.print();
+        } catch (error) {
+          console.error(error);
+        }
+      };
+
+      if (popup.document.readyState === 'complete') {
+        setTimeout(waitForLoad, 200);
+      } else {
+        popup.onload = () => setTimeout(waitForLoad, 200);
+      }
+    }
+
+    function resetDraft() {
+      const keepApi = {
+        enabled: state.api.enabled,
+        key: state.api.key,
+        model: state.api.model
+      };
+      Object.assign(state, {
+        api: keepApi,
+        ai: {
+          busy: false,
+          messages: [
+            { role: 'assistant', text: 'The draft was reset. I will guide you one question at a time and turn your answers into a professional CV.' },
+            { role: 'assistant', text: 'Tell me your full name, the job title you want on the CV, and your best contact details.' }
+          ]
+        },
+        cv: createEmptyCv()
+      });
+      updateAiBadge();
+      renderChat();
+      renderEditor();
+      renderPreview();
+      saveDraft();
+    }
+
+    function loadSample() {
+      state.cv = normalizeCv(createSampleCv());
+      if (!state.ai.messages.length) {
+        state.ai.messages = [];
+      }
+      appendMessage('assistant', 'I loaded a sample profile so you can see how the CV will look when it is filled out.');
+      renderEditor();
+      renderPreview();
+      saveDraft();
+    }
+
+    function wireEvents() {
+      elements.chatInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendCurrentMessage();
+        }
+      });
+
+      elements.sendButton.addEventListener('click', () => sendCurrentMessage());
+      elements.nextQuestionButton.addEventListener('click', () => sendCurrentMessage({ askNext: true }));
+      elements.polishButton.addEventListener('click', () => runPolishFlow());
+      elements.testAiButton.addEventListener('click', () => testAi());
+      elements.clearDraftButton.addEventListener('click', () => resetDraft());
+      elements.saveButton.addEventListener('click', () => {
+        saveDraft();
+        appendMessage('assistant', 'Draft saved locally in your browser.');
+      });
+      elements.loadSampleButton.addEventListener('click', () => loadSample());
+      elements.downloadHtmlButton.addEventListener('click', () => downloadHtml());
+      elements.downloadJsonButton.addEventListener('click', () => downloadJson());
+      elements.printButton.addEventListener('click', () => openPrintWindow());
+
+      elements.apiKeyInput.addEventListener('input', updateApiState);
+      elements.modelSelect.addEventListener('change', updateApiState);
+      elements.useAiToggle.addEventListener('change', updateApiState);
+
+      elements.editorRoot.addEventListener('input', handleEditorInput);
+      elements.editorRoot.addEventListener('click', handleEditorClick);
+    }
+
+    function initialize() {
+      const loaded = loadState();
+      state.api = loaded.api;
+      state.ai = loaded.ai;
+      state.cv = loaded.cv;
+
+      updateAiBadge();
+      renderChat();
+      renderEditor();
+      renderPreview();
+      wireEvents();
+      saveDraft();
+      setStatus(state.api.enabled && hasContent(state.api.key) ? 'Gemini ready' : 'Local mode', state.api.enabled && hasContent(state.api.key) ? 'ready' : 'neutral');
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
